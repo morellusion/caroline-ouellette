@@ -303,6 +303,40 @@ details.pd[open]>summary .tl>span::before{content:'▾'}
 .lg.empty{border:1px dashed var(--line);border-radius:50%}
 .tl{display:inline-flex;align-items:center;gap:10px;min-width:0}
 .board .lgw{background:#fff;display:inline-flex;padding:6px;border-radius:50%;margin-bottom:8px}
+/* game page, as on the LQHF dashboard: prediction, players to watch, goals and penalties by period, lineups */
+.pad{padding:14px 16px}
+.odds{display:flex;flex-direction:column-reverse;gap:8px;max-width:480px;margin-inline:auto}
+.odds .ob{display:flex;height:8px;border-radius:6px;overflow:hidden;background:var(--violet-soft)}
+.odds .ob i{display:block;height:100%}
+.odds .ob .oh{background:var(--violet)}.odds .ob .ot{background:var(--silver)}.odds .ob .ov{background:var(--ink)}
+.odds .ol{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.odds .ol>div{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.odds .ol>.oh{flex-direction:row-reverse}
+.odds .ol b{font:700 22px/1 var(--display);font-variant-numeric:tabular-nums}
+.odds .ol>.fav b{color:var(--ink)}
+.odds .ol>.ot b{font-size:17px}
+.odds .ol small{font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.psc{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;margin:14px auto 0;padding-top:12px;border-top:1px solid var(--line);max-width:480px}
+.psc small{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.psc span{display:flex;align-items:center;gap:8px}
+.psc b{font:700 24px/1 var(--display);font-variant-numeric:tabular-nums}
+.psc>.info{position:absolute;left:0;top:50%;margin:0;transform:translateY(calc(-50% + 6px))}
+.gpc .pverd{margin:12px -16px 0;text-align:center}
+.gph{margin-top:10px;text-align:center;font-size:13px}
+.watch{margin-top:4px}.watch th,.watch td{padding:6px 8px}
+td.wl{white-space:normal}
+.wg{margin:10px 0 0;font-size:14px}
+.gev{list-style:none;margin:0;padding:0}
+.gev li{display:grid;grid-template-columns:48px 26px minmax(0,1fr);gap:8px;align-items:center;padding:7px 14px;border-top:1px solid var(--line)}
+.gev li.per{display:block;border-top:0;font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--violet-soft);padding:6px 14px}
+.gev li.per~li.per{border-top:1px solid var(--line)}
+.gev .tm{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.gev small{color:var(--muted)}
+.pt td,.pt th{padding:8px 10px}
+.pt .tl,.luh .tl{color:inherit;text-decoration:none;gap:8px}
+.luh{margin:4px 0 8px}
+.lut td{padding:7px 12px}
+.lut td.no{width:44px;text-align:right;font:700 15px var(--display);color:var(--violet)}
 /* game page: the top card, as on the LQHF dashboard */
 .gboard{text-align:center;overflow:hidden}
 .gboard .btop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 0;text-align:left}
@@ -563,6 +597,7 @@ en:{
  foot:(n,g,t)=>`Source: Spordle schedule data for ${n}. ${g} games, ${t} teams. Standings are computed from game results and may differ from official standings.`,
  share:'Share',shareLabel:'Share this page',shareText:'Célébration Hockey Féminin Caroline Ouellette – schedule, scores and standings',copied:'Link copied',copyL:'Copy this link:',
  menuL:'Categories',gsOpen:'Search',gsPh:'Team, player or game number',gsClear:'Clear the search',gsHint:'A team, an association, a player or a game number (this site’s or Spordle’s), every category.',gsTeams:'Teams',gsGames:'Games',gsPlayers:'Players',gsNone:'No results.',
+ goalsT:'Goals',watchT:'Players to watch',watchSub:'top scorers of the tournament',watchG:'Goalie',h2hT:'In this tournament between these two teams',
  finalL:'Final',relD:n=>n<=0?'Today':n===1?'Tomorrow':`In ${n} days`,directions:'Directions',
  myTeam:'My team',followL:'Follow this team',followingL:'Followed: tap to stop following',shareTeamL:'Share this team',shareTeamTxt:n=>`${n} at the Célébration Hockey Féminin Caroline Ouellette: schedule, scores and standings`,
  infoL:'Explanation',stlTip:'Spordle still shows this game as under way, more than 2 h after its scheduled end: it is shown as over, with the last score entered, which may not be the final score.',
@@ -648,6 +683,7 @@ fr:{
  foot:(n,g,t)=>`Source : données d’horaire Spordle pour ${n}. ${g} matchs, ${t} équipes. Le classement est calculé à partir des résultats et peut différer du classement officiel.`,
  share:'Partager',shareLabel:'Partager cette page',shareText:'Célébration Hockey Féminin Caroline Ouellette – horaire, résultats et classement',copied:'Lien copié',copyL:'Copiez ce lien :',
  menuL:'Catégories',gsOpen:'Rechercher',gsPh:'Équipe, joueuse ou nº de match',gsClear:'Effacer la recherche',gsHint:'Une équipe, une association, une joueuse ou un numéro de match (celui du site ou celui de Spordle), toutes catégories.',gsTeams:'Équipes',gsGames:'Matchs',gsPlayers:'Joueuses',gsNone:'Aucun résultat.',
+ goalsT:'Buts',watchT:'Joueuses à surveiller',watchSub:'meilleures pointeuses du tournoi',watchG:'Gardienne',h2hT:'Dans ce tournoi entre ces deux équipes',
  finalL:'Final',relD:n=>n<=0?'Aujourd’hui':n===1?'Demain':`Dans ${n} jours`,directions:'Itinéraire',
  myTeam:'Mon équipe',followL:'Suivre cette équipe',followingL:'Équipe suivie : toucher pour ne plus la suivre',shareTeamL:'Partager cette équipe',shareTeamTxt:n=>`${n} à la Célébration Hockey Féminin Caroline Ouellette : horaire, résultats et classement`,
  infoL:'Explication',stlTip:'Spordle indique encore ce match en cours, plus de 2 h après sa fin prévue : il est affiché comme terminé, avec le dernier pointage entré, qui pourrait ne pas être le pointage final.',
@@ -893,6 +929,7 @@ const pct=v=>v<.005?'<1%':v>.995?'>99%':Math.round(v*100)+'%';
 const gameOdds=g=>{if(!g.pr)return null;const o=PRED.odds(g.pr[0],g.pr[1],g.pr[2]);return{h:o.w,t:o.t,a:o.l,eh:o.eh,ea:o.ev,sh:o.sh,sa:o.sv}};
 const sg=(v,d=2)=>(v>0?'+':v<0?'−':'')+(LANG==='fr'?Math.abs(v).toFixed(d).replace('.',','):Math.abs(v).toFixed(d));
 const f1=v=>LANG==='fr'?v.toFixed(1).replace('.',','):v.toFixed(1);
+const f2=v=>LANG==='fr'?v.toFixed(2).replace('.',','):v.toFixed(2);
 function leagueInfo(id){
   const r=pri(id),L=t();if(!r.gp)return `<small>${L.noLeague}</small>`;
   const tags=[];if(r.l===0&&r.t===0)tags.push(L.tagWin);if(r.gf/r.gp>=4)tags.push(L.tagAtk);if(r.ga/r.gp<=1.5)tags.push(L.tagDef);if(r.sos>=.4)tags.push(L.tagSos);
@@ -951,20 +988,36 @@ function gamePredHTML(g){
   const rh=g.pr[0],ra=g.pr[1],ko=isKO(g),done=played(g),before=done||isLive(g);
   let h=o.h,a=o.a;
   if(ko){const ph=1/(1+Math.exp(-.9*(rh-ra)));h+=o.t*ph;a+=o.t*(1-ph)}
-  const seg=(c,v)=>`<span class="${c}" style="flex:${Math.max(v,.001)}">${v>=.12?Math.round(v*100)+'%':''}</span>`;
-  const hn=esc(tn(g.home)),an=esc(tn(g.away));
-  const bar=`<div class="pbar" role="img" aria-label="${an} ${Math.round(a*100)}%${ko?'':`, ${L.pTie} ${Math.round(o.t*100)}%`}, ${hn} ${Math.round(h*100)}%">${seg('pa',a)}${ko?'':seg('pt_',o.t)}${seg('ph',h)}</div>`;
-  const leg=`<div class="plg"><span>${lg(g.away,20)} ${an} <b>${pct(a)}</b></span>${ko?'':`<span>${L.pTie} <b>${pct(o.t)}</b></span>`}<span><b>${pct(h)}</b> ${hn} ${lg(g.home,20)}</span></div>`;
+  const hn=esc(tn(g.home)),an=esc(tn(g.away)),mx=Math.max(a,ko?0:o.t,h);
+  /* as on the LQHF dashboard: each team's chance beside its logo, the tie in the middle, one bar under them;
+     then the predicted score; the method behind the info icon */
+  const odds=`<div class="odds" role="img" aria-label="${an} ${pct(a)}${ko?'':`, ${L.pTie} ${pct(o.t)}`}, ${hn} ${pct(h)}"><div class="ob"><i class="ov" style="width:${a*100}%"></i>${ko?'':`<i class="ot" style="width:${o.t*100}%"></i>`}<i class="oh" style="width:${h*100}%"></i></div>
+    <div class="ol"><div class="ov${a===mx?' fav':''}">${lg(g.away,28)}<b>${pct(a)}</b></div>${ko?'':`<div class="ot${o.t===mx?' fav':''}"><small>${L.pTie}</small><b>${pct(o.t)}</b></div>`}<div class="oh${h===mx?' fav':''}">${lg(g.home,28)}<b>${pct(h)}</b></div></div></div>`;
   const fav=Math.abs(h-a)<.1?null:h>a?g.home:g.away;
-  const favTxt=fav?L.gpFav(esc(tn(fav)),pct(Math.max(h,a))):L.gpEven;
   let verdict='';
   if(done){const d=g.score.home-g.score.away,win=d>0?g.home:d<0?g.away:null;
     verdict=!win?L.gpTie:!fav?'':win===fav?L.gpRight:L.gpUpset;
     if(verdict)verdict=`<div class="pverd${win&&fav&&win!==fav?' up':''}">${verdict}</div>`}
-  return `<h2>${before?L.gpPre:L.gpTitle}${infoBtn(L.gpBasis()+' '+L.predNote)}</h2><div class="card pcard"><div class="pr" style="border-top:0">
-    <div class="pn"><b>${favTxt}</b><span>${L.pExp} ${o.sa}–${o.sh}</span></div>${bar}${leg}
-    <small>${L.gpRating} ${hn} ${sg(rh)} · ${an} ${sg(ra)}.${ko?' '+L.gpOT(pct(o.t)):''}</small></div>
-    ${verdict}<div class="pnote2"><a href="#stats">${L.gpHow}</a></div></div>`;
+  const how=`${L.gpRating} ${hn} ${sg(rh)} · ${an} ${sg(ra)}. ${L.gpBasis()}${ko?' '+L.gpOT(pct(o.t)):''} ${L.predNote}`;
+  return `<h2>${before?L.gpPre:L.gpTitle}</h2><div class="card pad gpc">${odds}
+    <div class="psc" aria-label="${esc(L.pExp)} : ${an} ${o.sa}, ${hn} ${o.sh}">${infoBtn(how)}<small>${L.pExp}</small><span>${lg(g.away,24)}<b>${o.sa} – ${o.sh}</b>${lg(g.home,24)}</span></div>
+    ${verdict}<div class="gph"><a href="#stats">${L.gpHow}</a></div></div>`;
+}
+/* Players to watch before a game, as on the LQHF dashboard: each team's top scorers of the tournament so far, and
+   its goalie (from the tournament's game sheets: nothing before the first games) */
+function watchHTML(g){
+  const sides=[g.away,g.home].filter(Boolean);if(sides.length<2)return '';
+  const R=playerRows(),c=t().pCols,gc=t().gCols;
+  const card=tk=>{
+    const sk=R.sk.filter(r=>r.t===tk&&r.pts>0).sort((a,b)=>b.pts-a.pts||b.g-a.g).slice(0,3);
+    const gk=R.gl.filter(r=>r.t===tk&&r.gp>0).sort((a,b)=>b.gp-a.gp||(a.gaa??99)-(b.gaa??99))[0];
+    if(!sk.length&&!gk)return '';
+    const no=r=>r.no!=null?`<span class="muted">#${r.no}</span> `:'';
+    return `<div class="card pad"><h3><span class="tl">${lg(tk,18)}<span>${esc(tn(tk))}</span></span></h3>
+     ${sk.length?`<table class="watch"><tr><th></th><th class="n">${c.gp}</th><th class="n">${c.g}</th><th class="n">${c.a}</th><th class="n">${c.pts}</th></tr>${sk.map(r=>`<tr><td class="wl">${no(r)}${esc(P[r.id])}</td><td class="n">${r.gp}</td><td class="n">${r.g}</td><td class="n">${r.a}</td><td class="n"><b>${r.pts}</b></td></tr>`).join('')}</table>`:''}
+     ${gk?`<p class="wg"><b>${t().watchG} :</b> ${no(gk)}${esc(P[gk.id])} · ${gc.gp} ${gk.gp}${gk.gaa!=null?` · ${gc.gaa} ${f2(gk.gaa)}`:''}${gk.so?` · ${gc.so} ${gk.so}`:''}</p>`:''}</div>`};
+  const cards=sides.map(card);
+  return cards.some(Boolean)?`<h2>${t().watchT} <small>${t().watchSub}</small></h2><div class="grid2">${cards.join('')}</div>`:'';
 }
 function statsView(){
   const sk={};
@@ -1039,13 +1092,23 @@ function gameView(n){
   const g=byN[n];if(!g)return notFound();
   const h=slotName(g,'home'),a=slotName(g,'away'),sc=played(g),lv=isLive(g),ko=isKO(g),ar=AR[g.arena];
   const stage=ko?stageLab(g):t().pool;
-  const per=['1','2','3','OT'],pc=(tt,p)=>g.goals.filter(x=>x.t===tt&&x.p===p).length;
-  const hasEv=g.goals.length||g.pens.length;
-  const periods=sc&&hasEv&&g.home&&g.away?`<div class="card scroll"><table><tr><th>${t().team}</th>${per.map(p=>`<th class="n">${p}</th>`).join('')}<th class="n">${t().tot}</th></tr>${[g.away,g.home].map(x=>`<tr><td class="team">${esc(tn(x))}</td>${per.map(p=>`<td class="n">${pc(x,p)}</td>`).join('')}<td class="n"><b>${g.score[x===g.home?'home':'away']}</b></td></tr>`).join('')}</table></div>`:'';
-  const goals=g.goals.length?`<div class="card">${g.goals.map(x=>`<div class="ev"><div class="tt">P${esc(x.p)} ${esc(x.time)}</div>${lg(x.t,30)}<div><b>${esc(P[x.s])}</b> · ${esc(tn(x.t))}<small>${x.a.length?t().assists+x.a.map(i=>esc(P[i])).join(', '):t().unassisted}</small></div></div>`).join('')}</div>`:`<div class="card empty"><b>${sc?t().noScoring:t().noGoals}</b>${sc?t().scoreNoDet:t().goalsLater}</div>`;
+  /* the periods with a goal or a penalty, in order */
+  const PO=['1','2','3','OT','SO'],pers=[...new Set([...g.goals,...g.pens].map(x=>String(x.p)))].sort((x,y)=>PO.indexOf(x)-PO.indexOf(y));
+  const perL=p=>PERLAB[LANG][p]||p;
+  /* a player's number: this game's lineup, otherwise the team roster */
+  const RO=D.roster||{},no=(tk,pl)=>{const l=g.lineup.find(x=>x.t===tk&&x.pl===pl),n_=l&&l.no!=null?l.no:RO[pl]&&RO[pl].no;return n_!=null?`<span class="muted">#${n_}</span> `:''};
+  const tl=(tk,s_)=>tk?`<a class="tl" href="#team-${tk}">${lg(tk,s_)}<span>${esc(tn(tk))}</span></a>`:'';
+  const evs=(arr,f)=>pers.map(p=>{const xs=arr.filter(x=>String(x.p)===p);return xs.length?`<li class="per">${esc(perL(p))}</li>`+xs.map(f).join(''):''}).join('');
+  const line=g.goals.length&&g.home&&g.away?`<div class="card scroll" style="margin-bottom:12px"><table class="pt"><tr><th></th>${pers.map(p=>`<th class="n">${p==='OT'?(LANG==='fr'?'Prol.':'OT'):p==='SO'?(LANG==='fr'?'TB':'SO'):p}</th>`).join('')}<th class="n">${t().tot}</th></tr>${[g.away,g.home].map(tk=>`<tr><td class="wl">${tl(tk,18)}</td>${pers.map(p=>`<td class="n">${g.goals.filter(x=>x.t===tk&&String(x.p)===p).length}</td>`).join('')}<td class="n"><b>${g.goals.filter(x=>x.t===tk).length}</b></td></tr>`).join('')}</table></div>`:'';
+  const goals=g.goals.length?`<h2>${t().goalsT}</h2>${line}<ul class="gev card">${evs(g.goals,x=>`<li><span class="tm">${esc(x.time||'')}</span>${lg(x.t,22)}<span>${no(x.t,x.s)}<b>${esc(P[x.s])}</b>${x.a.length?` <small>(${x.a.map(i=>esc(P[i])).join(', ')})</small>`:''}</span></li>`)}</ul>`:'';
   const inf=s=>LANG==='fr'?(INF[s]||INF[String(s).replace(/[’´`�]/g,"'")]||s):s;
-  const pens=g.pens.length?`<div class="card">${g.pens.map(x=>`<div class="ev"><div class="tt">P${esc(x.p)} ${esc(x.time)}</div>${lg(x.t,30)}<div><b>${esc(P[x.pl])}</b> · ${esc(tn(x.t))}<small>${esc(inf(x.inf))}, ${x.min} min</small></div></div>`).join('')}</div>`:`<div class="card empty"><b>${sc?t().noPens:t().noPensYet}</b>${t().penTip}</div>`;
-  const lineup=tt=>{const l=g.lineup.filter(x=>x.t===tt).sort((a,b)=>a.no-b.no);return `<div class="card"><div style="padding:10px 14px 0"><h3>${esc(tn(tt))}</h3></div>${l.length?`<ul class="ros">${l.map(x=>`<li><b>#${x.no}</b>${esc(P[x.pl])}<span>${x.pos}</span></li>`).join('')}</ul>`:`<div class="empty">${t().lineupNo}</div>`}</div>`};
+  const pens=g.pens.length?`<h2>${t().penalties}</h2><ul class="gev card">${evs(g.pens,x=>`<li><span class="tm">${esc(x.time||'')}</span>${lg(x.t,22)}<span>${no(x.t,x.pl)}${esc(P[x.pl])} <small>· ${esc(inf(x.inf))} · ${x.min} min</small></span></li>`)}</ul>`:'';
+  /* lineups: goalies first, then by number */
+  const lus=g.lineup.length&&g.home&&g.away?`<h2>${t().lineups}</h2><div class="grid2">${[g.away,g.home].map(tk=>{const L_=g.lineup.filter(x=>x.t===tk).sort((x,y)=>((y.pos==='G')-(x.pos==='G'))||((x.no??999)-(y.no??999)));
+    return `<div><h3 class="luh">${tl(tk,18)}</h3><div class="card scroll"><table class="lut">${L_.map(x=>`<tr><td class="no">${x.no??''}</td><td class="wl">${esc(P[x.pl])}</td><td class="wl muted">${esc(x.pos||'')}</td></tr>`).join('')||`<tr><td class="wl muted">${t().lineupNo}</td></tr>`}</table></div></div>`}).join('')}</div>`:'';
+  const sheet=!goals&&!pens&&!lus&&(sc||lv)?`<p class="note">${t().scoreNoDet}${g.sheet?` <a href="${esc(g.sheet)}" target="_blank" rel="noopener">${t().openSheet}</a>`:''}</p>`:'';
+  /* the other games of this tournament between the same two teams */
+  const h2h=g.home&&g.away?G.filter(x=>x!==g&&((x.home===g.home&&x.away===g.away)||(x.home===g.away&&x.away===g.home))):[];
   const idx=G.findIndex(x=>x.n===n),pv=G[idx-1],nx=G[idx+1];
   /* the top card, as on the LQHF dashboard: stage and number with the state in a badge; the two teams with the score
      between them (the loser's in grey), or the time and how many days away; date and arena in two boxes; Spordle links */
@@ -1065,10 +1128,8 @@ function gameView(n){
    <div class="bvs">${side('away')}<div class="bmid">${mid}</div>${side('home')}</div>
    <div class="bfoot${ar?'':' one'}"><div>${ICAL}<span>${esc(d0.dow.charAt(0).toUpperCase()+d0.dow.slice(1))} ${esc(d0.md)}<small>${tm(g.start)}${t().timeTo}${tm(g.end)}</small></span></div>${ar?`<a href="${mapUrl(ar)}" target="_blank" rel="noopener" title="${esc(t().directions)}">${IPIN}<span><b>${esc(ar.name)}</b><small>${esc(ar.rink)} · ${esc(ar.city)}</small></span></a>`:''}</div>
    ${links.length?`<div class="blinks">${links.join('')}</div>`:''}</div>
-  ${gamePredHTML(g)}
-  ${periods?`<h2>${t().byPeriod}</h2>${periods}`:''}
-  <h2>${t().scoring}</h2>${goals}<h2>${t().penalties}</h2>${pens}
-  ${g.home&&g.away?`<h2>${t().lineups}</h2><div class="grid2">${lineup(g.away)}${lineup(g.home)}</div>`:''}
+  ${gamePredHTML(g)}${sc||lv?'':watchHTML(g)}${sheet}${goals}${pens}${lus}
+  ${h2h.length?`<h2>${t().h2hT}</h2><div class="card"><ul class="gl">${h2h.map(x=>rowHTML(x,true)).join('')}</ul></div>`:''}
   <div style="display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap">${pv?`<a href="${link(pv)}">← ${t().gameWord} ${pv.n}</a>`:'<span></span>'}${nx?`<a href="${link(nx)}">${t().gameWord} ${nx.n} →</a>`:''}</div>`;
 }
 function notFound(){return `<div class="card empty"><b>${t().notFound}</b><a href="#overview">${t().backOv}</a></div>`}
@@ -1203,7 +1264,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='e0d872e61c77';
+const BUILD='2b475a467e94';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;
