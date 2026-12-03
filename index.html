@@ -1132,6 +1132,30 @@ function hsTip(){
 /* opening the site (no page in the address) with a followed team in this category: straight to its page */
 {const f=FAVS().find(k=>T[k]);if(f&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#team-'+f)}
 addEventListener('hashchange',()=>route());route();hsTip();
+/* Newer build check (as on the LQHF dashboard). Opened from the iPhone home screen, the page is resumed as it was, maybe
+   hours old (the morning's scores), and GitHub Pages lets browsers keep it 10 minutes. So each time the page comes back
+   to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
+   page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
+   A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
+const BUILD='e404c2232c49';
+let lastCheck=0;
+async function checkBuild(){
+  if(Date.now()-lastCheck<30000)return;
+  lastCheck=Date.now();
+  try{
+    const r=await fetch(`version.json?t=${Date.now()}`,{cache:'no-store'});
+    if(!r.ok)return;
+    const b=(await r.json()).build;
+    if(!b||b===BUILD)return;
+    let tried=null;try{tried=sessionStorage.getItem('caro-build-tried')}catch(e){}
+    if(tried===b)return;
+    try{sessionStorage.setItem('caro-build-tried',b)}catch(e){}
+    const q=new URLSearchParams(location.search);q.set('b',b);q.set('c',D.key);
+    location.replace(`${location.pathname}?${q}${location.hash}`);
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkBuild()});
+window.addEventListener('pageshow',e=>{if(e.persisted)checkBuild()});
 </script>
 <!-- Visit counts (GoatCounter: no cookies, no personal data), in the LQHF dashboard's counter (same site,
      morellusion.github.io), under /caroline-ouellette/: one page per category and view, not per team or game. -->
