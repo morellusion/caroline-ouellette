@@ -303,6 +303,39 @@ details.pd[open]>summary .tl>span::before{content:'▾'}
 .lg.empty{border:1px dashed var(--line);border-radius:50%}
 .tl{display:inline-flex;align-items:center;gap:10px;min-width:0}
 .board .lgw{background:#fff;display:inline-flex;padding:6px;border-radius:50%;margin-bottom:8px}
+/* game page: the top card, as on the LQHF dashboard */
+.gboard{text-align:center;overflow:hidden}
+.gboard .btop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 0;text-align:left}
+.gboard .meta{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gboard .bst{display:flex;align-items:center;gap:4px;flex:none}
+.chip.up{background:var(--violet-soft);color:var(--violet)}
+.chip.off{background:transparent;color:var(--warn);border:1px solid currentColor}
+.bvs{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:start;padding:14px 10px}
+.bvs .side{display:flex;flex-direction:column;align-items:center;min-width:0;color:inherit;text-decoration:none}
+.bvs .side b{font:700 17px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-top:8px}
+.bvs .side.ph b{color:var(--muted);font-weight:500}
+.bvs .side small{font:600 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.bvs .side.lose b{color:var(--muted)}
+.bvs a.side:hover b{color:var(--violet)}
+.bvs .bmid{display:flex;flex-direction:column;align-items:center;padding-top:6px;width:120px}
+.bvs .big{font:700 48px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;gap:10px;align-items:center}
+.bvs .big .l{color:var(--muted);opacity:.6}
+.bvs .big .dash{font-size:28px;color:var(--muted)}
+.bvs .big.tm{font-size:38px}
+.bvs .big.tbd{font-size:24px;color:var(--muted);padding-top:12px}
+.bvs .brel{font:700 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-top:6px}
+.bvs .bper{font:600 12px var(--body);color:var(--muted);margin-top:6px}
+.bvs .bper.lv{font-size:13px;color:#c62828}
+.bfoot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);text-align:left}
+.bfoot.one{grid-template-columns:1fr}
+.bfoot>*{display:flex;gap:8px;align-items:center;padding:10px 12px;font-size:14px;line-height:1.25;color:var(--ink);text-decoration:none;min-width:0}
+.bfoot>*+*{border-left:1px solid var(--line)}
+.bfoot a:hover{background:var(--violet-soft)}
+.bfoot svg{flex:none;width:18px;height:18px;color:var(--violet)}
+.bfoot small{display:block;color:var(--muted);font-size:12.5px}
+.blinks{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 16px;padding:7px 14px 9px;border-top:1px solid var(--line);font-size:13px}
+.blinks a{color:var(--muted)}
+@media(max-width:480px){.bvs .bmid{width:96px}.bvs .big{font-size:40px;gap:6px}.bvs .big.tm{font-size:30px}.bvs .side b{font-size:15px}}
 /* the team number on its logo (Canadiennes 1, Canadiennes 2…): a small navy disc on its lower right corner, sized from the logo (--s) */
 .lgn{position:relative;display:inline-block;flex:none;line-height:0;vertical-align:middle}
 .lgn>i{position:absolute;right:calc(var(--s)*-.12);bottom:0;display:grid;place-items:center;min-width:max(13px,calc(var(--s)*.4));height:max(13px,calc(var(--s)*.4));padding:0 2px;box-sizing:border-box;border-radius:999px;background:var(--hero);color:#fff;font:700 normal max(9px,calc(var(--s)*.27))/1 var(--display);box-shadow:0 0 0 1.5px var(--surface);pointer-events:none}
@@ -530,6 +563,7 @@ en:{
  foot:(n,g,t)=>`Source: Spordle schedule data for ${n}. ${g} games, ${t} teams. Standings are computed from game results and may differ from official standings.`,
  share:'Share',shareLabel:'Share this page',shareText:'Célébration Hockey Féminin Caroline Ouellette – schedule, scores and standings',copied:'Link copied',copyL:'Copy this link:',
  menuL:'Categories',gsOpen:'Search',gsPh:'Team, player or game number',gsClear:'Clear the search',gsHint:'A team, an association, a player or a game number (this site’s or Spordle’s), every category.',gsTeams:'Teams',gsGames:'Games',gsPlayers:'Players',gsNone:'No results.',
+ finalL:'Final',relD:n=>n<=0?'Today':n===1?'Tomorrow':`In ${n} days`,directions:'Directions',
  myTeam:'My team',followL:'Follow this team',followingL:'Followed: tap to stop following',shareTeamL:'Share this team',shareTeamTxt:n=>`${n} at the Célébration Hockey Féminin Caroline Ouellette: schedule, scores and standings`,
  infoL:'Explanation',stlTip:'Spordle still shows this game as under way, more than 2 h after its scheduled end: it is shown as over, with the last score entered, which may not be the final score.',
  hsTip:(i,pad)=>`<b>Add this site to your home screen</b>: tap Share ${i}${pad?' (top right)':''} then “Add to Home Screen”.`,hsLabel:'Add to Home Screen',hsClose:'Close',
@@ -614,6 +648,7 @@ fr:{
  foot:(n,g,t)=>`Source : données d’horaire Spordle pour ${n}. ${g} matchs, ${t} équipes. Le classement est calculé à partir des résultats et peut différer du classement officiel.`,
  share:'Partager',shareLabel:'Partager cette page',shareText:'Célébration Hockey Féminin Caroline Ouellette – horaire, résultats et classement',copied:'Lien copié',copyL:'Copiez ce lien :',
  menuL:'Catégories',gsOpen:'Rechercher',gsPh:'Équipe, joueuse ou nº de match',gsClear:'Effacer la recherche',gsHint:'Une équipe, une association, une joueuse ou un numéro de match (celui du site ou celui de Spordle), toutes catégories.',gsTeams:'Équipes',gsGames:'Matchs',gsPlayers:'Joueuses',gsNone:'Aucun résultat.',
+ finalL:'Final',relD:n=>n<=0?'Aujourd’hui':n===1?'Demain':`Dans ${n} jours`,directions:'Itinéraire',
  myTeam:'Mon équipe',followL:'Suivre cette équipe',followingL:'Équipe suivie : toucher pour ne plus la suivre',shareTeamL:'Partager cette équipe',shareTeamTxt:n=>`${n} à la Célébration Hockey Féminin Caroline Ouellette : horaire, résultats et classement`,
  infoL:'Explication',stlTip:'Spordle indique encore ce match en cours, plus de 2 h après sa fin prévue : il est affiché comme terminé, avec le dernier pointage entré, qui pourrait ne pas être le pointage final.',
  hsTip:(i,pad)=>`<b>Ajoutez le site à votre écran d’accueil</b> : touchez Partager ${i}${pad?' (en haut à droite)':''} puis « Sur l’écran d’accueil ».`,hsLabel:'Ajouter à l’écran d’accueil',hsClose:'Fermer',
@@ -1011,18 +1046,25 @@ function gameView(n){
   const inf=s=>LANG==='fr'?(INF[s]||INF[String(s).replace(/[’´`�]/g,"'")]||s):s;
   const pens=g.pens.length?`<div class="card">${g.pens.map(x=>`<div class="ev"><div class="tt">P${esc(x.p)} ${esc(x.time)}</div>${lg(x.t,30)}<div><b>${esc(P[x.pl])}</b> · ${esc(tn(x.t))}<small>${esc(inf(x.inf))}, ${x.min} min</small></div></div>`).join('')}</div>`:`<div class="card empty"><b>${sc?t().noPens:t().noPensYet}</b>${t().penTip}</div>`;
   const lineup=tt=>{const l=g.lineup.filter(x=>x.t===tt).sort((a,b)=>a.no-b.no);return `<div class="card"><div style="padding:10px 14px 0"><h3>${esc(tn(tt))}</h3></div>${l.length?`<ul class="ros">${l.map(x=>`<li><b>#${x.no}</b>${esc(P[x.pl])}<span>${x.pos}</span></li>`).join('')}</ul>`:`<div class="empty">${t().lineupNo}</div>`}</div>`};
-  const map=ar?mapUrl(ar):'';
   const idx=G.findIndex(x=>x.n===n),pv=G[idx-1],nx=G[idx+1];
-  const homeLab=g.home?t().homeL:'',awayLab=g.away?t().awayL:'';
+  /* the top card, as on the LQHF dashboard: stage and number with the state in a badge; the two teams with the score
+     between them (the loser's in grey), or the time and how many days away; date and arena in two boxes; Spordle links */
+  const lose=w=>sc&&g.score.home!==g.score.away&&(w==='home')===(g.score.home<g.score.away);
+  const side=w=>{const x=w==='home'?h:a,lab=g[w]?(w==='home'?t().homeL:t().awayL):(x.hint||''),tg=x.id?'a':'div';
+    return `<${tg} class="side${lose(w)?' lose':''}${x.ph?' ph':''}"${x.id?` href="#team-${x.id}"`:''}>${x.id?lg(x.id,60):`<span class="lg empty" style="--s:60px"></span>`}<b>${esc(x.name)}</b>${lab?`<small>${esc(lab)}</small>`:''}</${tg}>`};
+  const status=lv?`<span class="chip live">${esc(t().status.live)}</span>`:sc?`<span class="chip played">${t().finalL}</span>${stlW(g)}`:`<span class="chip ${g.status==='scheduled'?'up':'off'}">${esc(stLab(g.status))}</span>`;
+  const td=new Date(),tk=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+  const days=Math.round((Date.parse(dkey(g.start))-Date.parse(tk))/864e5);
+  const mid=sc||lv?`<div class="big">${lose('away')?`<span class="l">${g.score.away}</span>`:g.score.away}<span class="dash">–</span>${lose('home')?`<span class="l">${g.score.home}</span>`:g.score.home}</div>${lv&&livePer(g)?`<div class="bper lv">${esc(PERLAB[LANG][livePer(g)]||'')}</div>`:''}${lv&&g.live&&g.live.lastEventAt?`<div class="bper">${t().lastEv} ${esc(g.live.lastEventAt)}</div>`:''}`
+    :g.status==='scheduled'?`<div class="big tm">${tm(g.start)}</div>${days>=0?`<div class="brel">${esc(t().relD(days))}</div>`:''}`:`<div class="big tbd">${t().vs}</div>`;
+  const ICAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  const IPIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+  const d0=dd(g.start),links=[spUrl(g)?`<a href="${spUrl(g)}" target="_blank" rel="noopener">${t().openSp}</a>`:'',g.sheet?`<a href="${esc(g.sheet)}" target="_blank" rel="noopener">${t().openSheet}</a>`:''].filter(Boolean);
   return `<a class="back" href="#schedule">${t().backSched}</a>
-  <div class="board"><div class="meta"><span>${stage} · ${t().gameWord} ${g.n}</span><span>${dd(g.start).dow} ${dd(g.start).md} · ${tm(g.start)}</span></div>
-  <div class="vs"><div class="tn">${a.id?`<span class="lgw">${lg(a.id,52)}</span>`:''}<div>${esc(a.name)}</div><small>${awayLab||(a.hint?esc(a.hint):'')}</small></div><div class="big ${sc||lv?'':'tbd'}">${sc||lv?`${g.score.away} – ${g.score.home}`:'vs'}</div><div class="tn r">${h.id?`<span class="lgw">${lg(h.id,52)}</span>`:''}<div>${esc(h.name)}</div><small>${homeLab||(h.hint?esc(h.hint):'')}</small></div></div>${lv?`<div class="livebar"><i></i>${esc(liveLab(g))}${g.live&&g.live.lastEventAt?`<small>${t().lastEv} ${esc(g.live.lastEventAt)}</small>`:''}</div>`:''}</div>
-  <div class="card facts" style="margin-top:16px">
-    <div class="fact"><b>${t().fStatus}</b>${esc(lv?liveLab(g):stLab(g.status))}${stlW(g)}</div>
-    <div class="fact"><b>${t().fPuck}</b>${tm(g.start)}${t().timeTo}${tm(g.end)}</div>
-    <div class="fact"><b>${t().fArena}</b>${ar?`${esc(ar.name)}, ${esc(ar.rink)}<br><a href="${map}" target="_blank" rel="noopener">${esc(ar.address)}, ${esc(ar.city)} ↗</a>`:t().tbd}</div>
-    ${spUrl(g)||g.sheet?`<div class="fact"><b>Spordle</b>${spUrl(g)?`<a href="${spUrl(g)}" target="_blank" rel="noopener">${t().openSp}</a>`:''}${spUrl(g)&&g.sheet?'<br>':''}${g.sheet?`<a href="${esc(g.sheet)}" target="_blank" rel="noopener">${t().openSheet}</a>`:''}</div>`:''}
-  </div>
+  <div class="card gboard"><div class="btop"><span class="meta">${stage} · ${t().gameWord} ${g.n}</span><span class="bst">${status}</span></div>
+   <div class="bvs">${side('away')}<div class="bmid">${mid}</div>${side('home')}</div>
+   <div class="bfoot${ar?'':' one'}"><div>${ICAL}<span>${esc(d0.dow.charAt(0).toUpperCase()+d0.dow.slice(1))} ${esc(d0.md)}<small>${tm(g.start)}${t().timeTo}${tm(g.end)}</small></span></div>${ar?`<a href="${mapUrl(ar)}" target="_blank" rel="noopener" title="${esc(t().directions)}">${IPIN}<span><b>${esc(ar.name)}</b><small>${esc(ar.rink)} · ${esc(ar.city)}</small></span></a>`:''}</div>
+   ${links.length?`<div class="blinks">${links.join('')}</div>`:''}</div>
   ${gamePredHTML(g)}
   ${periods?`<h2>${t().byPeriod}</h2>${periods}`:''}
   <h2>${t().scoring}</h2>${goals}<h2>${t().penalties}</h2>${pens}
@@ -1161,7 +1203,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='6f145c362532';
+const BUILD='e0d872e61c77';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;
