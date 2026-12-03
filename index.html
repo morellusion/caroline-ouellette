@@ -832,8 +832,9 @@ function chrome(){
 function route(keepScroll){
   chrome();
   const h=(location.hash||'#overview').slice(1);let v='overview',html;
-  const m=h.match(/^(game|team)-([0-9a-z]+)$/);
-  if(m){v=m[1]==='game'?'schedule':'overview';html=m[1]==='game'?gameView(+m[2]):teamView(m[2])}
+  /* a game by its number (#game-22) or by Spordle's (#game-G22M15B, the LQHF dashboard's links) */
+  const m=h.match(/^(game|team)-([0-9A-Za-z]+)$/),gnum=x=>/^\d+$/.test(x)?+x:(G.find(g=>g.gn===x)||{}).n;
+  if(m){v=m[1]==='game'?'schedule':'overview';html=m[1]==='game'?gameView(gnum(m[2])):teamView(m[2])}
   else if(h==='schedule'){v=h;html=schedule()}
   else if(h==='stats'){v=h;html=statsView()}
   else html=overview();
