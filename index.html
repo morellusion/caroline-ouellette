@@ -388,6 +388,37 @@ h3 .info{margin-left:2px;vertical-align:-1px}
 nav a.myt{align-self:center;margin:6px 6px 6px 0;padding:6px 12px 5px;border:0;border-radius:999px;background:#e46fb0;color:#fff;max-width:230px;overflow:hidden;text-overflow:ellipsis;flex:none}
 nav a.myt:hover{background:#d65a9f;color:#fff}
 nav a.myt[aria-current="page"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #e46fb0}
+/* several teams followed: "Mes équipes" opens their combined view; its arrow opens the list of them */
+nav .mytg{flex:none;align-self:center;display:flex;margin:6px 6px 6px 0;border-radius:999px}
+nav .mytg.cur{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #e46fb0}
+nav .mytg a.myt{margin:0;border-radius:999px 0 0 999px;padding-right:10px;box-shadow:none!important}
+nav .mytg button.myt{display:grid;place-items:center;width:36px;padding:0 4px 0 0;border:0;border-left:1px solid rgba(255,255,255,.55);border-radius:0 999px 999px 0;background:#e46fb0;color:#fff;cursor:pointer}
+nav .mytg button.myt:hover,nav .mytg button.myt[aria-expanded="true"]{background:#d65a9f}
+nav .mytg button.myt svg{width:13px;height:13px;transition:transform .15s}
+nav .mytg button.myt[aria-expanded="true"] svg{transform:rotate(180deg)}
+.myp{position:absolute;z-index:30;top:calc(100% - 4px);min-width:260px;max-width:calc(100% - 16px);padding:6px;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.35);display:grid;gap:2px}
+.myp[hidden]{display:none}
+nav .myp a{display:flex;align-items:center;gap:12px;padding:8px 10px;border:0;border-radius:8px;color:var(--ink);text-decoration:none;white-space:normal;font:inherit;text-transform:none;letter-spacing:0}
+nav .myp a:hover{background:var(--violet-soft)}
+nav .myp a[aria-current="page"]{background:#fbe3f0}
+.myp b{display:block;font:700 16px/1.15 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.myp small{display:block;margin-top:2px;color:var(--muted);font:600 12px var(--display);letter-spacing:.08em}
+@media (max-width:600px){.myp{left:12px!important;right:12px;min-width:0;max-width:none}}
+/* the combined view of the followed teams: one card each, then their games together */
+.mtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.mtc{display:flex;flex-direction:column;overflow:hidden;border-top:4px solid #e46fb0}
+.mth{display:flex;align-items:center;gap:12px;padding:14px 14px 10px;color:inherit;text-decoration:none;min-width:0}
+.mth b{display:block;font:700 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.mth small{display:block;margin-top:3px;color:var(--muted);font-size:13.5px}
+.mth:hover b{color:var(--violet)}
+.mts{display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px 12px;text-align:center}
+.mts b{display:block;font:700 22px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.mts small{color:var(--muted);font:600 11.5px var(--display);letter-spacing:.1em;text-transform:uppercase}
+.mtn{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:10px 14px;border-top:1px solid var(--line);background:var(--violet-soft);color:var(--ink);text-decoration:none;font-size:14.5px}
+.mtn small{width:100%;font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.mtn small.lv{color:#c62828}
+.mine2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 20px}
+.gr .t small.ck{font:700 11px var(--display);letter-spacing:.08em;color:var(--violet)}
 .gr.fv{box-shadow:inset 4px 0 0 #e46fb0}
 tr.fv td:first-child{box-shadow:inset 4px 0 0 #e46fb0}
 .sc-card.fv:not(.next):not(.live){border-top-color:#e46fb0}
@@ -477,7 +508,7 @@ dialog.legal .x:hover{background:var(--violet-soft);color:var(--ink)}
   </div>
 </div></div>
 <div class="hbar"><div class="wrap"><button id="menu" type="button" class="mnb" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="menuL"></span></button><div class="menu" id="menuP" hidden></div><label class="sb" id="srch"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="gsq" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" id="gsc" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></label><div class="gsr" id="gsr" hidden></div></div></div>
-<nav><div class="wrap" id="tabs"></div></nav>
+<nav><div class="wrap" id="tabs"></div><div class="myp" id="mytP" hidden></div></nav>
 <dialog class="legal" id="legal"><form method="dialog"><button class="x" id="legalX">×</button></form><div id="legalT"></div></dialog>
 <div class="wrap"><main id="view"></main><div class="foot" id="foot"></div></div>
 <script>
@@ -513,12 +544,12 @@ const T=D.teams,P=D.players,AR=D.arenas,G=D.games;
    over. Spordle marks a game 'played' 0-0 as soon as it starts, so a 'played' game with no end time and no live info yet is
    treated as in progress during its scheduled window. */
 const STALE_LIVE_MS=2*3600e3;
-{const n0=Date.now();G.forEach(g=>{
+{const n0=Date.now();ALL.cats.forEach(c=>c.games.forEach(g=>{
   /* a game Spordle still says is live 2 h after its scheduled end is obviously over: shown final with the score entered */
   if(g.live&&n0>+new Date(g.end)+STALE_LIVE_MS){g.live=null;g.stl=1;if(g.score&&g.score.home!=null)g.status='played'}
   const win=n0>=new Date(g.start)&&n0<new Date(g.end);
   const on=!!g.live||(g.status==='played'&&!g.endedAt&&g.home&&g.away&&win);
-  if(on){g.status='live';if(!g.score||g.score.home==null)g.score={home:0,away:0}}})}
+  if(on){g.status='live';if(!g.score||g.score.home==null)g.score={home:0,away:0}}}))}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ---------- language ---------- */
@@ -599,7 +630,7 @@ en:{
  menuL:'Categories',gsOpen:'Search',gsPh:'Team, player or game number',gsClear:'Clear the search',gsHint:'A team, an association, a player or a game number (this site’s or Spordle’s), every category.',gsTeams:'Teams',gsGames:'Games',gsPlayers:'Players',gsNone:'No results.',
  goalsT:'Goals',watchT:'Players to watch',watchSub:'top scorers of the tournament',watchG:'Goalie',h2hT:'In this tournament between these two teams',
  finalL:'Final',relD:n=>n<=0?'Today':n===1?'Tomorrow':`In ${n} days`,directions:'Directions',
- myTeam:'My team',followL:'Follow this team',followingL:'Followed: tap to stop following',shareTeamL:'Share this team',shareTeamTxt:n=>`${n} at the Célébration Hockey Féminin Caroline Ouellette: schedule, scores and standings`,
+ myTeam:'My team',myTeams:'My teams',pickTeam:'Pick one of my teams',liveT:'In progress',nextT:'Upcoming',recentT:'Recent results',noGamesM:'No games.',rankL:r=>`rank ${r}`,mCols:['GP','W-L-T','PTS','Diff'],followL:'Follow this team',followingL:'Followed: tap to stop following',shareTeamL:'Share this team',shareTeamTxt:n=>`${n} at the Célébration Hockey Féminin Caroline Ouellette: schedule, scores and standings`,
  infoL:'Explanation',stlTip:'Spordle still shows this game as under way, more than 2 h after its scheduled end: it is shown as over, with the last score entered, which may not be the final score.',
  hsTip:(i,pad)=>`<b>Add this site to your home screen</b>: tap Share ${i}${pad?' (top right)':''} then “Add to Home Screen”.`,hsLabel:'Add to Home Screen',hsClose:'Close',
  unoffFoot:'Unofficial site, not affiliated with the tournament or Hockey Québec.',legalLink:'Legal notice',close:'Close',
@@ -685,7 +716,7 @@ fr:{
  menuL:'Catégories',gsOpen:'Rechercher',gsPh:'Équipe, joueuse ou nº de match',gsClear:'Effacer la recherche',gsHint:'Une équipe, une association, une joueuse ou un numéro de match (celui du site ou celui de Spordle), toutes catégories.',gsTeams:'Équipes',gsGames:'Matchs',gsPlayers:'Joueuses',gsNone:'Aucun résultat.',
  goalsT:'Buts',watchT:'Joueuses à surveiller',watchSub:'meilleures pointeuses du tournoi',watchG:'Gardienne',h2hT:'Dans ce tournoi entre ces deux équipes',
  finalL:'Final',relD:n=>n<=0?'Aujourd’hui':n===1?'Demain':`Dans ${n} jours`,directions:'Itinéraire',
- myTeam:'Mon équipe',followL:'Suivre cette équipe',followingL:'Équipe suivie : toucher pour ne plus la suivre',shareTeamL:'Partager cette équipe',shareTeamTxt:n=>`${n} à la Célébration Hockey Féminin Caroline Ouellette : horaire, résultats et classement`,
+ myTeam:'Mon équipe',myTeams:'Mes équipes',pickTeam:'Choisir une de mes équipes',liveT:'En cours',nextT:'À venir',recentT:'Résultats récents',noGamesM:'Aucun match.',rankL:r=>`${r}${r===1?'re':'e'} au classement`,mCols:['PJ','V-D-N','PTS','Diff'],followL:'Suivre cette équipe',followingL:'Équipe suivie : toucher pour ne plus la suivre',shareTeamL:'Partager cette équipe',shareTeamTxt:n=>`${n} à la Célébration Hockey Féminin Caroline Ouellette : horaire, résultats et classement`,
  infoL:'Explication',stlTip:'Spordle indique encore ce match en cours, plus de 2 h après sa fin prévue : il est affiché comme terminé, avec le dernier pointage entré, qui pourrait ne pas être le pointage final.',
  hsTip:(i,pad)=>`<b>Ajoutez le site à votre écran d’accueil</b> : touchez Partager ${i}${pad?' (en haut à droite)':''} puis « Sur l’écran d’accueil ».`,hsLabel:'Ajouter à l’écran d’accueil',hsClose:'Fermer',
  unoffFoot:'Site non officiel, sans lien avec le tournoi ni Hockey Québec.',legalLink:'Avis légal',close:'Fermer',
@@ -1157,11 +1188,17 @@ function route(keepScroll){
   if(m){v=m[1]==='game'?'schedule':'overview';html=m[1]==='game'?gameView(gnum(m[2])):teamView(m[2])}
   else if(h==='schedule'){v=h;html=schedule()}
   else if(h==='stats'){v=h;html=statsView()}
+  else if(h==='mine'){v='';html=mineView()}
   else html=overview();
   $('view').innerHTML=html;
   /* "Mon équipe" first, in pink: the followed teams of this category (named when there are several) */
-  const my=[...FV].filter(k=>T[k]);if(my.includes(h.slice(5))&&h.startsWith('team-'))v='';
-  const myTabs=my.map(k=>`<a class="myt" href="#team-${k}"${h==='team-'+k?' aria-current="page"':''} title="${esc(tn(k))}">★ ${my.length>1?esc(tn(k)):t().myTeam}</a>`).join('');
+  /* "Mon équipe" first, in pink: the followed team (of any category). Several followed: "Mes équipes" opens their
+     combined view, and its arrow the list of them, as on the LQHF dashboard */
+  const my=[...FV].filter(k=>catOf(k)),onMy=h==='mine'||h.startsWith('team-')&&my.includes(h.slice(5))&&!!T[h.slice(5)];if(onMy)v='';
+  const CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const myTabs=my.length===1?`<a class="myt" href="${catHref(catOf(my[0]),'team-'+my[0])}"${onMy?' aria-current="page"':''}>★ ${t().myTeam}</a>`
+    :my.length?`<span class="mytg${onMy?' cur':''}"><a class="myt" href="#mine"${h==='mine'?' aria-current="page"':''}>★ ${t().myTeams}</a><button type="button" class="myt" id="mytB" aria-haspopup="true" aria-expanded="false" aria-label="${esc(t().pickTeam)}" title="${esc(t().pickTeam)}">${CHEV}</button></span>`:'';
+  $('mytP').innerHTML=my.map(k=>{const c=catOf(k);return `<a href="${catHref(c,'team-'+k)}"${h==='team-'+k&&c===D?' aria-current="page"':''}>${lgC(c,k,32)}<span><b>${esc(c.teams[k])}</b><small>${esc(c.label)}</small></span></a>`}).join('');myOpen(false);
   const tabs=myTabs+Object.entries(t().tabs).map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${l}</a>`).join('');
   $('tabs').innerHTML=tabs;
   {const b=$('lang');b.textContent=t().sel;b.setAttribute('aria-label',t().selLabel);b.setAttribute('lang',LANG==='fr'?'en':'fr');
@@ -1188,6 +1225,53 @@ const gsHit=(ws,txt)=>{const f=fold(txt),w=f.split(/[^a-z0-9]+/);return ws.every
 /* a page of a category: only the hash in the category on screen, otherwise the other category's page */
 const catHref=(c,h)=>c.key===D.key?'#'+h:`?c=${c.key}#${h}`;
 const lgC=(c,k,s)=>{const x=c.logos[k];return lgN(c.teams[k],x?`<img class="lg" style="--s:${s}px" alt="" src="${ALL.logoImgs[x]}">`:`<span class="lg empty" style="--s:${s}px"></span>`,s)};
+/* the category of a followed team: this one when the team plays here, otherwise the first one where it does */
+const catOf=k=>D.teams[k]?D:ALL.cats.find(c=>c.teams[k]);
+/* the "Mes équipes" list (the arrow of the tab) */
+function myOpen(on){const p=$('mytP'),b=$('mytB');p.hidden=!on;if(!b)return;b.setAttribute('aria-expanded',on);
+  if(on){const n=document.querySelector('nav').getBoundingClientRect(),r=b.parentElement.getBoundingClientRect();p.style.left=Math.max(8,Math.min(r.left-n.left,n.width-p.offsetWidth-8))+'px'}}
+$('tabs').addEventListener('click',e=>{if(e.target.closest('#mytB')){e.stopPropagation();myOpen($('mytP').hidden)}});
+$('mytP').addEventListener('click',e=>{if(e.target.closest('a'))myOpen(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#mytP,#mytB'))myOpen(false)});
+$('tabs').addEventListener('scroll',()=>myOpen(false),{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')myOpen(false)});
+/* a team's pool record in its category (points 2-1-0, as in the standings) and its rank */
+function catStand(c,k){
+  const R={};Object.keys(c.teams).forEach(id=>R[id]={id,gp:0,w:0,l:0,t:0,gf:0,ga:0,pts:0});
+  c.games.filter(g=>!isKO(g)&&played(g)&&R[g.home]&&R[g.away]).forEach(g=>{const x=g.score.home,y=g.score.away,H=R[g.home],A=R[g.away];
+    H.gp++;A.gp++;H.gf+=x;H.ga+=y;A.gf+=y;A.ga+=x;if(x>y){H.w++;A.l++;H.pts+=2}else if(y>x){A.w++;H.l++;A.pts+=2}else{H.t++;A.t++;H.pts++;A.pts++}});
+  const o=Object.values(R).sort((a,b)=>b.pts-a.pts||b.w-a.w||a.ga-b.ga||b.gf-a.gf);
+  return {...R[k],rk:o.indexOf(R[k])+1};
+}
+/* a game row of any category, with the category under its time */
+function mRow(c,g){
+  const pl=played(g),sc=pl||isLive(g),hw=pl&&g.score.home>g.score.away,aw=pl&&g.score.away>g.score.home;
+  const nm=w=>g[w]?c.teams[g[w]]:c===D?slotName(g,w).name:t().tbd,fv=FV.has(g.home)||FV.has(g.away);
+  const row=(w,win)=>`<div class="${g[w]?'':'ph'}"><span class="tl">${g[w]?lgC(c,g[w],26):'<span class="lg empty" style="--s:26px"></span>'}<span>${esc(nm(w))}</span></span>${sc?`<span class="sc ${win?'win':''}">${g.score[w]}</span>`:''}</div>`;
+  return `<li><a class="gr${fv?' fv':''}" href="${catHref(c,'game-'+g.n)}"><div class="t">${tm(g.start)}<small class="ck">${esc(c.label)}</small></div><div class="tm">${row('away',aw)}${row('home',hw)}</div><span class="chip ${isKO(g)?'ko':g.status}">${isKO(g)?stageLab(g):g.status==='live'?esc(t().status.live):pl?t().finalL:stLab(g.status)}</span></a></li>`;
+}
+function mList(items){
+  if(!items.length)return `<div class="card empty">${t().noGamesM}</div>`;
+  const m=[];items.forEach(x=>{const k=dkey(x.g.start),l=m[m.length-1];l&&l.k===k?l.xs.push(x):m.push({k,xs:[x]})});
+  return m.map(({k,xs})=>{const d=dd(k+'T00:00');return `<h3 style="margin-top:16px">${d.dow} ${d.md}</h3><div class="card"><ul class="gl">${xs.map(x=>mRow(x.c,x.g)).join('')}</ul></div>`}).join('');
+}
+/* "Mes équipes": one card per followed team (any category), then their games together */
+function mineView(){
+  const ks=[...FV].filter(k=>catOf(k)),now=Date.now(),seen=new Set(),live=[],up=[],rec=[];
+  if(!ks.length)return overview();
+  ks.forEach(k=>{const c=catOf(k);c.games.filter(g=>g.home===k||g.away===k).forEach(g=>{const id=c.key+g.n;if(seen.has(id))return;seen.add(id);
+    const x={c,g};if(g.status==='live')live.push(x);else if(played(g))rec.push(x);else if(g.status==='scheduled'&&+new Date(g.end)>now)up.push(x)})});
+  const by=(a,b)=>a.g.start.localeCompare(b.g.start);live.sort(by);up.sort(by);rec.sort((a,b)=>-by(a,b));
+  const card=k=>{const c=catOf(k),s=catStand(c,k),gs=c.games.filter(g=>g.home===k||g.away===k).sort((a,b)=>a.start.localeCompare(b.start));
+    const g=gs.find(x=>x.status==='live')||gs.find(x=>x.status==='scheduled'&&+new Date(x.end)>now),o=g&&(g.home===k?g.away:g.home),on=g&&g.status==='live',d=g&&dd(g.start);
+    const oname=o?c.teams[o]:g&&c===D?slotName(g,g.home===k?'away':'home').name:t().tbd;
+    return `<div class="card mtc"><a class="mth" href="${catHref(c,'team-'+k)}">${lgC(c,k,48)}<span><b>${esc(c.teams[k])}</b><small>${esc(c.label)}${s.gp?` · ${t().rankL(s.rk)}`:''}</small></span></a>
+     <div class="mts"><div><b>${s.gp}</b><small>${t().mCols[0]}</small></div><div><b>${s.w}-${s.l}-${s.t}</b><small>${t().mCols[1]}</small></div><div><b>${s.pts}</b><small>${t().mCols[2]}</small></div><div><b>${s.gf>=s.ga?'+':'−'}${Math.abs(s.gf-s.ga)}</b><small>${t().mCols[3]}</small></div></div>
+     ${g?`<a class="mtn" href="${catHref(c,'game-'+g.n)}"><small${on?' class="lv"':''}>${on?esc(t().status.live):t().nextGame}</small><span>${esc(d.dow.charAt(0).toUpperCase()+d.dow.slice(1))} ${esc(d.md)} · ${tm(g.start)}</span><span class="tl">${t().vs} ${o?lgC(c,o,20):''}<span>${esc(oname)}</span></span></a>`:''}</div>`};
+  return `<h2>${t().myTeams}</h2><div class="mtg">${ks.map(card).join('')}</div>
+  ${live.length?`<h2>${t().liveT}</h2>${mList(live)}`:''}
+  <div class="mine2"><div><h2>${t().nextT}</h2>${mList(up.slice(0,12))}</div><div><h2>${t().recentT}</h2>${mList(rec.slice(0,12))}</div></div>`;
+}
 /* the current category first, then the others in their order */
 const CATS=[D,...ALL.cats.filter(c=>c!==D)];
 function gsRun(){
@@ -1257,14 +1341,14 @@ function hsTip(){
   el.innerHTML=`<img src="icons/apple-touch-icon.png" alt=""><p>${t().hsTip(SHARE_SVG,HS_IPAD)}</p><button type="button" aria-label="${t().hsClose}">×</button>`;
 }
 /* opening the site (no page in the address) with a followed team in this category: straight to its page */
-{const f=FAVS().find(k=>T[k]);if(f&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#team-'+f)}
+{const fs=FAVS(),f=fs.find(k=>T[k]);if(!location.hash&&(fs.length>1||f))history.replaceState(null,'',location.pathname+location.search+(fs.length>1?'#mine':'#team-'+f))}
 addEventListener('hashchange',()=>route());route();hsTip();
 /* Newer build check (as on the LQHF dashboard). Opened from the iPhone home screen, the page is resumed as it was, maybe
    hours old (the morning's scores), and GitHub Pages lets browsers keep it 10 minutes. So each time the page comes back
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='2b475a467e94';
+const BUILD='257de2367f83';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;
@@ -1290,7 +1374,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)checkBuild()});
 window.goatcounter={no_onload:true};
 function gcCount(){
   const g=window.goatcounter;if(!g||!g.count)return;
-  const h=(location.hash||'').slice(1),v=/^(game|team)-/.test(h)?h.split('-')[0]:['schedule','stats'].includes(h)?h:'overview';
+  const h=(location.hash||'').slice(1),v=/^(game|team)-/.test(h)?h.split('-')[0]:['schedule','stats','mine'].includes(h)?h:'overview';
   /* no referrer (home-screen icon, typed address, bookmark, link in a text message): name where the visit came from */
   const home=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   g.count({path:`/caroline-ouellette/${D.key.toLowerCase()}/${v}`,title:document.title,...(document.referrer?{}:{referrer:home?'icone-ecran-accueil':'lien-direct'})});
