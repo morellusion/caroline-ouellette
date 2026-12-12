@@ -1,0 +1,31 @@
+{
+ "name": "Célébration Hockey Féminin Caroline Ouellette (site non officiel)",
+ "short_name": "Célébration",
+ "lang": "fr",
+ "description": "Horaire, résultats, classements et prédictions : Célébration Hockey Féminin Caroline Ouellette. Site non officiel.",
+ "start_url": "./",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#8e1b22",
+ "theme_color": "#8e1b22",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
